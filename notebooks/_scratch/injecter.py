@@ -32,7 +32,8 @@ for cle, code in blocs.items():
     i = int(cle)
     c = cells[i]
     assert c["cell_type"] == "code", f"cellule {i} n'est pas du code"
-    assert "".join(c["source"]).strip() == "", f"cellule {i} n'est pas vide"
+    if "".join(c["source"]).strip():
+        continue                      # deja remplie (parties 1 a 3)
     c["source"] = source(code)
     c["outputs"] = []
     c["execution_count"] = None

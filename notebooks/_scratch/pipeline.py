@@ -547,14 +547,14 @@ ca_total = clients.agg(F.sum("ca")).collect()[0][0]
 
 (clients.groupBy("segment")
  .agg(F.count("*").alias("nb_clients"),
-      F.round(F.sum("ca"), 2).alias("ca"),
+      F.sum("ca").cast("decimal(14,2)").alias("ca"),
       F.round(F.avg("ca"), 2).alias("ca_moyen"))
  .withColumn("part_ca_%", F.round(100 * F.col("ca") / F.lit(ca_total), 1))
  .orderBy("segment").show(truncate=False))
 
 # === CELL 109 ===
 (clients.groupBy("categorie_dominante")
- .agg(F.count("*").alias("nb_clients"), F.round(F.sum("ca"), 2).alias("ca"))
+ .agg(F.count("*").alias("nb_clients"), F.sum("ca").cast("decimal(14,2)").alias("ca"))
  .orderBy(F.desc("nb_clients")).show(truncate=False))
 
 # === CELL 111 ===
