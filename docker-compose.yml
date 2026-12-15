@@ -1,9 +1,7 @@
-
-
 x-spark: &spark
   image: exercice-livraisons/spark:3.5.7
   build: ./docker
-  pull_policy: build                        
+  pull_policy: build
 
 services:
   spark-master:
@@ -19,18 +17,20 @@ services:
   spark-worker:
     <<: *spark
     command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker
-             spark://spark-master:7077 --cores 2 --memory 3g
+      spark://spark-master:7077 --cores 2 --memory 3g
     depends_on: [spark-master]
     volumes:
       - ./conf:/opt/spark/conf:ro
-      - ./data:/work/data:ro                 
-      - ./resultats:/work/resultats          
+      - ./data:/work/data:ro
+      - ./resultats:/work/resultats
 
-  jupyter:                                   
+  jupyter:
     <<: *spark
-    hostname: jupyter                        
+    hostname: jupyter
     command: jupyter lab --ip=0.0.0.0 --port=8888 --no-browser
-             --ServerApp.token= --ServerApp.password= --ServerApp.root_dir=/work
+      --ServerApp.token= --ServerApp.password=
+      --ServerApp.disable_check_xsrf=True
+      --ServerApp.root_dir=/work
     depends_on: [spark-master, mongo]
     ports:
       - "8888:8888"
@@ -51,7 +51,7 @@ services:
       - ./conf:/opt/spark/conf:ro
       - ./events:/work/events:ro
 
-  mongo:                                     
+  mongo:
     image: mongo:7.0
     hostname: mongo
     ports:
